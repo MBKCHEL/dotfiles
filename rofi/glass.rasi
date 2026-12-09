@@ -1,0 +1,69 @@
+* {
+    bg:        #1a1b26cc;
+    bg-alt:    #ffffff14;
+    fg:        #e6e6f0;
+    fg-dim:    #a0a0b8;
+    accent:    #c4a7e7;
+
+    background-color: transparent;
+    text-color:       @fg;
+    font:             "Iosevka Nerd Font 12";
+}
+
+window {
+    width:            640px;
+    background-color: @bg;
+    border:           1px;
+    border-color:     #ffffff26;
+    border-radius:    18px;
+}
+
+mainbox {
+    padding:  16px;
+    spacing:  12px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    padding:          10px 14px;
+    spacing:          10px;
+    background-color: @bg-alt;
+    border-radius:    12px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    placeholder:       "Поиск...";
+    placeholder-color: @fg-dim;
+}
+
+listview {
+    lines:     8;
+    columns:   1;
+    spacing:   4px;
+    scrollbar: false;
+}
+
+element {
+    padding:       8px 12px;
+    spacing:       12px;
+    border-radius: 10px;
+}
+
+element selected.normal {
+    background-color: #c4a7e733;
+    text-color:       @accent;
+}
+
+element-icon {
+    size: 28px;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color:     inherit;
+}

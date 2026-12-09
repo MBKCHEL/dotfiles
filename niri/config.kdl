@@ -28,7 +28,7 @@ binds {
     Mod+Shift+R { toggle-keyboard-shortcuts-inhibit; }
     Mod+Shift+E { quit; }
 
-    Mod+D hotkey-overlay-title="Application Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+D { spawn "rofi" "-show" "drun"; }
     Mod+E { spawn "dolphin"; }
     Ctrl+Alt+T { spawn "foot"; }
     Mod+T { spawn "foot"; }

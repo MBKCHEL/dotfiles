@@ -1,0 +1,33 @@
+[theme]
+mode = "dark"
+
+[shell]
+corner_radius_scale = 1.5
+
+[shell.panel]
+transparency_mode = "glass"
+
+[bar.default]
+thickness = 40
+background_opacity = 0.55
+margin_edge = 8
+radius = 16
+
+start = [
+  "wallpaper",    
+  "workspaces",    
+]
+
+center = ["clock"] 
+
+end = [
+  "media",
+  "tray",          
+  "clipboard",     
+  "network",       
+  "bluetooth",
+]
+
+[theme.templates.user.rofi_glass]
+input_path = "/home/mbkchel/.config/noctalia/templates/rofi-colors.rasi"
+output_path = "/home/mbkchel/.config/rofi/noctalia-colors.rasi"

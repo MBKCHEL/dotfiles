@@ -31,6 +31,7 @@ vim.opt.timeoutlen = 300
 vim.opt.scrolloff = 8
 
 vim.opt.termguicolors = true
+vim.opt.confirm = true
 
 vim.keymap.set({ "n", "i", "v" }, "<C-s>", "<cmd>w<cr>", { desc = "Save file" })
 vim.keymap.set("n", "<C-q>", "<cmd>qa<cr>", { desc = "Quit all" })

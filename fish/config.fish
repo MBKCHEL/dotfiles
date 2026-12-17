@@ -48,6 +48,10 @@ function gac
     end
 end
 
+function ct
+    cat (find ~ -maxdepth 1 -iname "token.txt")
+end
+
 # Write multiline text to a file until EOF
 function eof
     if test -z "$argv[1]"

@@ -14,3 +14,5 @@
 | `K (Shift + k)` | **Hover documentation** |
 | `Space + ca` | **Code actions** |
 
+# My rice:
+<img width="1920" height="1080" alt="2026-12-17_11-08-41" src="https://github.com/user-attachments/assets/f348f3ea-33a0-49d3-ab89-5ce2bb6d270e" />

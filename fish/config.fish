@@ -1,6 +1,6 @@
 if status is-interactive
-    sysprint
-    zoxide init fish | source
+sysprint
+zoxide init fish | source
 end
 
 set -x QT_QPA_PLATFORMTHEME qt6ct
@@ -29,44 +29,48 @@ alias nv="nvibrant"
 
 # fn take from Oh My Zsh
 function take
-    mkdir -p $argv[1] && cd $argv[1]
+mkdir -p $argv[1] && cd $argv[1]
 end
 
 function niric
-    v ~/.config/niri/config.kdl
+v ~/.config/niri/config.kdl
+end
+
+function syspc
+v ~/.config/sysprint/config.lua
 end
 
 function up
-    sudo pacman -Syu
+sudo pacman -Syu
 end
 
 function gac
-    if test (count $argv) -eq 0
-        git add . && git commit
-    else
-        git add . && git commit -m "$argv"
-    end
+if test (count $argv) -eq 0
+git add . && git commit
+else
+git add . && git commit -m "$argv"
+end
 end
 
 function ct
-    cat (find ~ -maxdepth 1 -iname "token.txt")
+cat (find ~ -maxdepth 1 -iname "token.txt")
 end
 
 # Write multiline text to a file until EOF
 function eof
-    if test -z "$argv[1]"
-        echo "Usage: eof <filename>"
-        return 1
-    end
+if test -z "$argv[1]"
+echo "Usage: eof <filename>"
+return 1
+end
 
-    printf "" > "$argv[1]"
-    echo "Type your text (enter EOF on a new line to save):"
+printf "" > "$argv[1]"
+echo "Type your text (enter EOF on a new line to save):"
 
-    set -l IFS
-    while read -l line
-        if test "$line" = "EOF"
-            break
-        end
-        printf "%s\n" "$line" >> "$argv[1]"
-    end
+set -l IFS
+while read -l line
+if test "$line" = "EOF"
+break
+end
+printf "%s\n" "$line" >> "$argv[1]"
+end
 end

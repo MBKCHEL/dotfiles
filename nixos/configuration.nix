@@ -51,7 +51,40 @@ in
     (lib.mkIf (gpuProfile == "intel") {
       LIBVA_DRIVER_NAME = "iHD";
     })
+    {
+      PKG_CONFIG_PATH = lib.makeSearchPathOutput "dev" "lib/pkgconfig" (with pkgs; [
+        alsa-lib
+        wayland
+        libxkbcommon
+      ]);
+      LD_LIBRARY_PATH = lib.makeLibraryPath (with pkgs; [
+        wayland
+        libxkbcommon
+        libGL
+        vulkan-loader
+        alsa-lib
+        libx11
+        libxcursor
+        libxi
+        libxrandr
+      ]);
+    }
   ];
+
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      wayland
+      libxkbcommon
+      libGL
+      vulkan-loader
+      alsa-lib
+      libx11
+      libxcursor
+      libxi
+      libxrandr
+    ];
+  };
 
   # --- Wayland Compositor & Display Manager ---
   programs.niri.enable = true;
@@ -169,6 +202,8 @@ in
     gcc
     clang
     python3
+    pkg-config 
+    alsa-lib   
 
     discord
     steam
@@ -214,3 +249,4 @@ in
   # --- State Version ---
   system.stateVersion = "26.11";
 }
+

@@ -201,6 +201,7 @@ in
     obsidian
     gcc
     clang
+    haruna 
     python3
     pkg-config 
     alsa-lib   

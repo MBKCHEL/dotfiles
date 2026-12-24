@@ -1,6 +1,7 @@
 if status is-interactive
 sysprint
 zoxide init fish | source
+starship init fish | source
 end
 
 set -x QT_QPA_PLATFORMTHEME qt6ct

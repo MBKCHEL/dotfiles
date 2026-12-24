@@ -11,7 +11,7 @@ in
   # --- Bootloader ---
   boot.loader.systemd-boot = {
     enable = true;
-    configurationLimit = 10;
+    configurationLimit = 5;
   };
   boot.loader.efi.canTouchEfiVariables = true;
 
@@ -37,7 +37,7 @@ in
     modesetting.enable = true;
     powerManagement.enable = false;
     powerManagement.finegrained = false;
-    open = false;
+    open = true;
     nvidiaSettings = true;
     package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
@@ -91,7 +91,6 @@ in
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
   };
 
   # --- Bluetooth & File Management ---
@@ -165,6 +164,14 @@ in
     git
     starship
     zoxide
+    rustup
+    obsidian
+    gcc
+    clang
+    python3
+
+    discord
+    steam
     telegram-desktop
 
     wget

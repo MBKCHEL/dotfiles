@@ -1,7 +1,7 @@
 { config, pkgs, lib, ... }:
 
 let
-  gpuProfile = "amd"; # "amd" | "nvidia" | "intel"
+  gpuProfile = "nvidia"; # "amd" | "nvidia" | "intel"
 in
 {
   imports = [
@@ -191,6 +191,7 @@ in
   environment.systemPackages = (with pkgs; [
     # desktop
     foot
+    adwaita-icon-theme
     noctalia
     rofi
     firefox

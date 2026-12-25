@@ -6,6 +6,8 @@ spawn-at-startup "noctalia"
 environment {
     XDG_CURRENT_DESKTOP "niri"
     XDG_SESSION_TYPE "wayland"
+    XCURSOR_THEME "Adwaita"
+    XCURSOR_SIZE "24"
     QT_QPA_PLATFORM "wayland"
     QT_QPA_PLATFORMTHEME "gtk3"
     ELECTRON_OZONE_PLATFORM_HINT "auto"
@@ -26,6 +28,7 @@ hotkey-overlay {
 }
 
 cursor {
+    xcursor-theme "Adwaita"
     xcursor-size 24
     hide-when-typing
     hide-after-inactive-ms 5000

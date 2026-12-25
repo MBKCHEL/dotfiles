@@ -223,6 +223,7 @@ in
     haruna
     discord
     telegram-desktop
+    nvibrant
 
     wget
     curl

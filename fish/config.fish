@@ -12,6 +12,9 @@ fish_add_path $HOME/.local/bin
 fish_add_path $HOME/.cargo/bin
 
 
+set -g fish_greeting
+
+
 # alias
 alias v="nvim"
 alias cbr="cargo build --release"

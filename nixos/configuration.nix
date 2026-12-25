@@ -1,7 +1,7 @@
 { config, pkgs, lib, ... }:
 
 let
-  gpuProfile = "amd";
+  gpuProfile = "amd"; # "amd" | "nvidia" | "intel"
 in
 {
   imports = [
@@ -14,6 +14,10 @@ in
     configurationLimit = 5;
   };
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.tmp.cleanOnBoot = true;
+  boot.supportedFilesystems = [ "ntfs" ];
+
+  zramSwap.enable = true;
 
   # --- Graphics (AMD / NVIDIA / Intel) ---
   hardware.graphics = {
@@ -51,25 +55,9 @@ in
     (lib.mkIf (gpuProfile == "intel") {
       LIBVA_DRIVER_NAME = "iHD";
     })
-    {
-      PKG_CONFIG_PATH = lib.makeSearchPathOutput "dev" "lib/pkgconfig" (with pkgs; [
-        alsa-lib
-        wayland
-        libxkbcommon
-      ]);
-      LD_LIBRARY_PATH = lib.makeLibraryPath (with pkgs; [
-        wayland
-        libxkbcommon
-        libGL
-        vulkan-loader
-        alsa-lib
-        libx11
-        libxcursor
-        libxi
-        libxrandr
-      ]);
-    }
   ];
+
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   programs.nix-ld = {
     enable = true;
@@ -104,16 +92,18 @@ in
       xdg-desktop-portal-gnome
     ];
     config = {
-      common = {
-        default = [ "gtk" ];
-      };
+      common.default = [ "gtk" ];
       niri = {
         default = [ "gnome" "gtk" ];
+        "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
         "org.freedesktop.impl.portal.Screenshot" = [ "gnome" ];
         "org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];
       };
     };
   };
+
+  environment.etc."xdg/menus/applications.menu".source =
+    "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
 
   # --- Security & Audio ---
   security.rtkit.enable = true;
@@ -126,7 +116,7 @@ in
     pulse.enable = true;
   };
 
-  # --- Bluetooth & File Management ---
+  # --- Bluetooth, Drives & Power ---
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
@@ -135,7 +125,21 @@ in
 
   services.gvfs.enable = true;
   services.udisks2.enable = true;
-  services.tumbler.enable = true;
+  services.upower.enable = true;
+  services.power-profiles-daemon.enable = true;
+  services.fwupd.enable = true;
+
+  # Auto Mount USB flash
+  systemd.user.services.udiskie = {
+    description = "Automount removable drives";
+    wantedBy = [ "graphical-session.target" ];
+    partOf = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    serviceConfig = {
+      ExecStart = "${pkgs.udiskie}/bin/udiskie --smart-tray";
+      Restart = "on-failure";
+    };
+  };
 
   # --- Networking & Firewall ---
   networking = {
@@ -168,7 +172,7 @@ in
   };
   console.keyMap = "ua-utf";
 
-  # --- Shell & Prompt ---
+  # --- Shell ---
   programs.fish.enable = true;
 
   # --- User ---
@@ -176,48 +180,57 @@ in
     isNormalUser = true;
     description = "mbkchel";
     shell = pkgs.fish;
-    extraGroups = [
-      "networkmanager"
-      "wheel"
-    ];
+    extraGroups = [ "networkmanager" "wheel" ];
   };
 
- 
+  # --- Games ---
+  programs.steam.enable = true;
+  programs.gamemode.enable = true;
+
   # --- Packages ---
   environment.systemPackages = (with pkgs; [
+    # desktop
     foot
     noctalia
     rofi
     firefox
-    thunar
-    kdePackages.kate
-    kdePackages.dolphin
+    xwayland-satellite
+    udiskie
 
+    # Dolphin
+    kdePackages.dolphin
+    kdePackages.kio-extras
+    kdePackages.kio-fuse
+    kdePackages.qtsvg
+    kdePackages.ark
+    kdePackages.kdegraphics-thumbnailers
+    kdePackages.ffmpegthumbs
+    kdePackages.kate
+
+    # dev
     neovim
     git
     starship
     zoxide
     rustup
-    obsidian
     gcc
     clang
-    haruna 
     python3
-    pkg-config 
-    alsa-lib   
 
+    # apps
+    obsidian
+    haruna
     discord
-    steam
     telegram-desktop
 
     wget
     curl
   ]) ++ lib.optional (builtins.pathExists /home/mbkchel/SysPrint/nix/package.nix)
-    (pkgs.callPackage /home/mbkchel/SysPrint/nix/package.nix {}); 
+    (pkgs.callPackage /home/mbkchel/SysPrint/nix/package.nix {});
 
   # --- Fonts ---
   fonts.packages = with pkgs; [
-    iosevka
+    nerd-fonts.iosevka
     nerd-fonts.jetbrains-mono
     noto-fonts
     noto-fonts-color-emoji
@@ -227,14 +240,15 @@ in
     enable = true;
     antialias = true;
     hinting.enable = true;
+    defaultFonts = {
+      monospace = [ "Iosevka Nerd Font Mono" ];
+      emoji = [ "Noto Color Emoji" ];
+    };
   };
 
   # --- Nix & Flatpak ---
   nix.settings = {
-    experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
+    experimental-features = [ "nix-command" "flakes" ];
     auto-optimise-store = true;
   };
 
@@ -250,4 +264,3 @@ in
   # --- State Version ---
   system.stateVersion = "26.11";
 }
-

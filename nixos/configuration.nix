@@ -210,6 +210,7 @@ in
 
     # dev
     neovim
+    rust-rover
     git
     starship
     zoxide
@@ -220,9 +221,11 @@ in
 
     # apps
     obsidian
+    opencode
     haruna
     discord
     telegram-desktop
+    spotify
     nvibrant
 
     wget

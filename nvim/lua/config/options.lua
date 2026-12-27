@@ -1,4 +1,7 @@
-vim.opt.clipboard = "unnamedplus"
+local opt = vim.opt
+
+-- Clipboard ---------------------------------------------------------------
+opt.clipboard = "unnamedplus"
 
 if vim.fn.has("wsl") == 0 and vim.fn.executable("wl-copy") == 1 then
   vim.g.clipboard = {
@@ -8,30 +11,57 @@ if vim.fn.has("wsl") == 0 and vim.fn.executable("wl-copy") == 1 then
       ["*"] = "wl-copy",
     },
     paste = {
-      ["+"] = "wl-paste",
-      ["*"] = "wl-paste",
+      ["+"] = "wl-paste --no-newline",
+      ["*"] = "wl-paste --no-newline",
     },
     cache_enabled = 1,
   }
 end
 
-vim.opt.relativenumber = true
-vim.opt.number = true
+-- UI ----------------------------------------------------------------------
+opt.number = true
+opt.relativenumber = true
+opt.signcolumn = "yes"
+opt.cursorline = true
+opt.termguicolors = true
+opt.winborder = "rounded"
+opt.laststatus = 3
+opt.showmode = true
+opt.pumheight = 12
+opt.wrap = false
+opt.list = true
+opt.listchars = { tab = "»·", trail = "·", nbsp = "␣" }
+opt.fillchars = { eob = " " }
+opt.colorcolumn = "100"
+opt.scrolloff = 8
+opt.sidescrolloff = 8
 
-vim.opt.tabstop = 4
-vim.opt.shiftwidth = 4
-vim.opt.expandtab = true
-vim.opt.smartindent = true
+-- Editing -----------------------------------------------------------------
+opt.tabstop = 4
+opt.shiftwidth = 4
+opt.expandtab = true
+opt.smartindent = true
+opt.hidden = true
+opt.ignorecase = true
+opt.smartcase = true
+opt.inccommand = "split"
+opt.splitright = true
+opt.splitbelow = true
+opt.mouse = "a"
+opt.confirm = true
+opt.completeopt = { "menu", "menuone", "noselect" }
+opt.wildmode = "longest:full,full"
+opt.wildoptions = "pum,tagfile"
 
-vim.opt.cursorline = true
+-- Persistence -------------------------------------------------------------
+opt.undofile = true
+opt.undolevels = 10000
+local undodir = vim.fs.joinpath(vim.fn.stdpath("state"), "undo")
+vim.fn.mkdir(undodir, "p")
+opt.undodir = undodir
+opt.swapfile = false
+opt.backup = false
 
-vim.opt.updatetime = 200
-vim.opt.timeoutlen = 300
-
-vim.opt.scrolloff = 8
-
-vim.opt.termguicolors = true
-vim.opt.confirm = true
-
-vim.keymap.set({ "n", "i", "v" }, "<C-s>", "<cmd>w<cr>", { desc = "Save file" })
-vim.keymap.set("n", "<C-q>", "<cmd>qa<cr>", { desc = "Quit all" })
+-- Performance / responsiveness --------------------------------------------
+opt.updatetime = 200
+opt.timeoutlen = 300

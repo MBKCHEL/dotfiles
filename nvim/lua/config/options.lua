@@ -32,9 +32,19 @@ opt.wrap = false
 opt.list = true
 opt.listchars = { tab = "»·", trail = "·", nbsp = "␣" }
 opt.fillchars = { eob = " " }
-opt.colorcolumn = "100"
 opt.scrolloff = 8
 opt.sidescrolloff = 8
+
+vim.api.nvim_create_user_command("MbkColorColumn", function(args)
+  local width = args.args ~= "" and args.args or (vim.wo.colorcolumn == "" and "100" or "")
+  if width == "off" then
+    width = ""
+  end
+  vim.wo.colorcolumn = width
+end, {
+  nargs = "?",
+  desc = "Toggle colorcolumn (default 100) or set width, e.g. :MbkColorColumn 80 / :MbkColorColumn off",
+})
 
 -- Editing -----------------------------------------------------------------
 opt.tabstop = 4

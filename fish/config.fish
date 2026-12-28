@@ -14,6 +14,17 @@ fish_add_path $HOME/.cargo/bin
 
 set -g fish_greeting
 
+# Keep the user's Neovim config and plugins when running `sudo nvim`.
+function sudo --description 'Run sudo, with user Neovim config for sudo nvim'
+    if test (count $argv) -ge 1; and test "$argv[1]" = nvim
+        set -l env_bin (command -v env)
+        set -l nvim_bin (command -v nvim)
+        set -l user_path (string join : $PATH)
+        command sudo "$env_bin" XDG_CONFIG_HOME="$HOME/.config" XDG_DATA_HOME="$HOME/.local/share" PATH="$user_path" RUSTUP_HOME="$HOME/.rustup" "$nvim_bin" $argv[2..]
+        return $status
+    end
+    command sudo $argv
+end
 
 # alias
 alias v="nvim"

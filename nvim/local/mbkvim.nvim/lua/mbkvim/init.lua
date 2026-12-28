@@ -1,6 +1,6 @@
 local M = {}
 
-M.version = "0.2.0"
+M.version = "0.3.0"
 
 function M.setup(opts)
   opts = opts or {}
@@ -9,6 +9,7 @@ function M.setup(opts)
   require("mbkvim.todo").setup(opts.todo)
   require("mbkvim.grep").setup(opts.grep)
   require("mbkvim.buffers").setup(opts.buffers)
+  require("mbkvim.palette").setup(opts.palette)
 end
 
 return M

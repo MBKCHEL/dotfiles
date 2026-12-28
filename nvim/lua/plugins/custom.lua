@@ -23,6 +23,9 @@ return {
         buffers = {
           keymap = "<leader>bb",
         },
+        palette = {
+          keymap = "<leader>p",
+        },
       })
     end,
   },

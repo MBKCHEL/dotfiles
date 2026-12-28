@@ -29,13 +29,14 @@ local/mbkvim.nvim/        -- custom local plugin
 
 ## Custom plugin: `mbkvim.nvim`
 
-A small local plugin (no external dependencies) with five modules:
+A small local plugin (no external dependencies) with six modules:
 
 - **Marks** (`mbkvim.marks`) — pin files in the current project and jump to them from a floating picker. Marks are persisted per project root.
 - **Tasks** (`mbkvim.tasks`) — detects project tasks from `Cargo.toml`, `Makefile`, `flake.nix`, `justfile`, `go.mod`, `package.json`, and `.mbktasks.json`, then runs the selected task in a floating toggleterm window. Missing executables are reported before launching; Makefile variable assignments and internal targets are ignored.
 - **TODO** (`mbkvim.todo`) — searches `TODO`, `FIXME`, `HACK`, `NOTE`, `XXX` and opens results in the quickfix list. Uses `rg` when available, then falls back to `git grep` or `grep`.
 - **Grep** (`mbkvim.grep`) — project-wide regex search with the same `rg` → `git grep` → `grep` fallback.
 - **Buffers** (`mbkvim.buffers`) — floating picker for listed buffers with switch, vertical split, and safe delete actions.
+- **Palette** (`mbkvim.palette`) — live-filtered command palette for user commands, normal-mode keymaps, and recent files. Open with `<leader>p`, `:MbkPalette`, or pre-filter with `:MbkPalette <query>`; type to filter, `↑/↓` or `Ctrl-n/p` to select, `Enter` to run, `Esc` to close.
 
 Project roots are detected from markers such as `Cargo.toml`, `.git`, `flake.nix`, `package.json`, `Makefile`, `justfile`, `go.mod`, and `pyproject.toml`. When the current buffer is an Oil directory, its directory is used for project detection.
 
@@ -71,6 +72,7 @@ Commands run with the project root as the working directory.
 - `:MbkTodo [patterns...]` — search TODO comments (custom patterns can be passed as arguments)
 - `:MbkGrep [query]` — search the project; prompts for a query if omitted
 - `:MbkBuffers` — browse open buffers
+- `:MbkPalette [query]` — open command palette (commands, keymaps, recent files)
 
 ## Keymaps
 
@@ -105,6 +107,15 @@ Leader key: `Space`.
 | `<leader>st` | Search TODO/FIXME comments |
 | `<leader>sg` | Search project (grep) |
 | `<leader>bb` | Browse open buffers (`Enter` open, `s` vsplit, `d` delete) |
+| `<leader>p` | Open command palette (`:MbkPalette`) |
+
+### Line length guide
+
+The `colorcolumn` guide is off by default. Toggle or set it on demand:
+
+- `:MbkColorColumn` — toggle the 100-column guide
+- `:MbkColorColumn 80` — show a guide at column 80
+- `:MbkColorColumn off` — hide the guide
 
 ### LSP (buffer-local, after attach)
 

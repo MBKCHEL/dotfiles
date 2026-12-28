@@ -69,6 +69,16 @@ Floating picker for listed buffers.
 - Default keymap `<leader>bb`
 - Picker keys: `Enter` open, `s` vertical split, `d` delete unmodified buffer, `q`/`Esc` close
 
+### `mbkvim.palette`
+
+Live-filtered command palette for user commands, normal-mode keymaps, and recent files.
+
+- `require("mbkvim.palette").open({ initial_query = "..." })`
+- `:MbkPalette [query]` — pre-filter the palette with an optional query
+- Default keymap `<leader>p`
+- Type to filter (space-separated tokens, fuzzy matching); `↑`/`↓`, `Ctrl-n`/`Ctrl-p`, or `Tab`/`Shift-Tab` select; `Enter` runs; `Esc` or `Ctrl-c` closes
+- Shows `:Mbk*` commands first, then other described user commands, configured keymaps, and recent files
+
 ### Shared modules
 
 - `mbkvim.project` — root detection using markers (`Cargo.toml`, `.git`, `flake.nix`, `package.json`, `Makefile`, `justfile`, `go.mod`, `pyproject.toml`) and Oil directory buffers.
@@ -96,6 +106,13 @@ require("mbkvim").setup({
   },
   buffers = {
     keymap = "<leader>bb",
+  },
+  palette = {
+    keymap = "<leader>p",
+    max_results = 10,
+    max_files = 25,
+    show_keymaps = true,
+    show_files = true,
   },
 })
 ```

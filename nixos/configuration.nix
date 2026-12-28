@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, inputs,... }:
 
 let
   gpuProfile = "nvidia"; # "amd" | "nvidia" | "intel"
@@ -187,6 +187,9 @@ in
   programs.steam.enable = true;
   programs.gamemode.enable = true;
 
+  # --- OpenRGB ---
+  services.hardware.openrgb.enable = true;
+
   # --- Packages ---
   environment.systemPackages = (with pkgs; [
     # desktop
@@ -221,6 +224,7 @@ in
 
     # apps
     obsidian
+    inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
     opencode
     haruna
     discord

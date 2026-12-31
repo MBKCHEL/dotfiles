@@ -290,6 +290,11 @@ in
     options = "--delete-older-than 14d";
   };
 
+  nix.optimise = {
+    automatic = true;
+    dates = "weekly";
+  };
+
   services.flatpak.enable = true;
   nixpkgs.config.allowUnfree = true;
 

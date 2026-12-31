@@ -127,6 +127,18 @@ in
   security.rtkit.enable = true;
   security.polkit.enable = true;
 
+  # Polkit authentication agent for niri (password dialogs)
+  systemd.user.services.polkit-kde-authentication-agent-1 = {
+    description = "Polkit authentication agent";
+    wantedBy = [ "graphical-session.target" ];
+    partOf = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    serviceConfig = {
+      ExecStart = "${pkgs.kdePackages.polkit-kde-agent-1}/libexec/polkit-kde-authentication-agent-1";
+      Restart = "on-failure";
+    };
+  };
+
   services.pipewire = {
     enable = true;
     alsa.enable = true;
@@ -228,6 +240,7 @@ in
     kdePackages.kdegraphics-thumbnailers
     kdePackages.ffmpegthumbs
     kdePackages.kate
+    kdePackages.polkit-kde-agent-1
 
     # dev
     neovim

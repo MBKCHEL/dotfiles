@@ -102,6 +102,19 @@ in
     };
   };
 
+  programs.obs-studio = {
+    enable = true;
+    package = pkgs.obs-studio.override {
+      cudaSupport = true;
+    };
+    plugins = with pkgs.obs-studio-plugins; [
+      obs-pipewire-audio-capture 
+      obs-vkcapture
+      wlrobs
+      ];
+  };
+
+
   environment.etc."xdg/menus/applications.menu".source =
     "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
 
@@ -213,7 +226,9 @@ in
 
     # dev
     neovim
+    zig
     rust-rover
+    hyperfine
     git
     starship
     zoxide
@@ -225,10 +240,13 @@ in
     # apps
     obsidian
     inputs.zen-browser.packages."${pkgs.stdenv.hostPlatform.system}".default
+    fastfetch
     opencode
     haruna
+    cowsay
     discord
     telegram-desktop
+    kdePackages.kdenlive
     spotify
     nvibrant
 

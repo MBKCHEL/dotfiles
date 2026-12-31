@@ -17,7 +17,11 @@ in
   boot.tmp.cleanOnBoot = true;
   boot.supportedFilesystems = [ "ntfs" ];
 
-  zramSwap.enable = true;
+  zramSwap = {
+  enable = true;
+  memoryPercent = 15;
+};
+
 
   # --- Graphics (AMD / NVIDIA / Intel) ---
   hardware.graphics = {

@@ -75,7 +75,7 @@ layout.mode = "stacking"
 "Mod+Shift+R" = "shortcuts-inhibit-toggle"
 
 # Layout switching
-"Mod+S" = "workspace-set-layout toggle scrolling dwindle master"
+"Mod+L" = "workspace-set-layout toggle scrolling dwindle master"
 
 # Window state
 "Mod+Q" = "window-close"
@@ -169,7 +169,7 @@ enabled = false
 
 # Disabled to avoid the fullscreen flash
 [animation.windows_resize]
-enabled = false
+enabled = true
 
 [animation.windows_opacity]
 enabled = false

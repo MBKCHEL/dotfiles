@@ -1,0 +1,23 @@
+[general]
+autostart = ["noctalia"]
+
+[input.keyboard]
+layout = "us,ru"
+options = "grp:alt_shift_toggle"
+
+[keybinds]
+"Mod+T" = "spawn foot"
+"Mod+D" = "spawn rofi -show drun"
+"Mod+Alt+B" = "spawn zen-beta"
+"Mod+Q" = "window-close"
+
+"Mod+Left" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+Up" = "window-focus-up"
+"Mod+Down" = "window-focus-down"
+"Mod+WheelUp" = "window-focus-left"
+"Mod+WheelDown" = "window-focus-right"
+
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Right" = "column-move-right"
+"Mod+I" = "overview-toggle"

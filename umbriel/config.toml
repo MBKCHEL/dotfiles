@@ -1,0 +1,175 @@
+# ---------- General ----------
+[general]
+autostart = ["noctalia", "xhost +local:"]
+
+# ---------- Monitor ----------
+[output.HDMI-A-1]
+mode = "1920x1080@100"
+
+# ---------- Input ----------
+[input.keyboard]
+layout = "us,ru"
+options = "grp:alt_shift_toggle"
+numlock_toggle = true
+
+[input.focus]
+follows_mouse = "off"
+
+# ---------- Layout ----------
+[layout]
+mode = "scrolling"   # default: "scrolling", "dwindle" or "master"
+gap = 12
+extent_presets = [0.333, 0.5, 0.667, 0.9, 1.0]
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+
+# Per-workspace layouts
+# Per-workspace layouts
+[[workspace]]
+index = 1
+layout.mode = "scrolling"   # ribbon
+
+[[workspace]]
+index = 2
+layout.mode = "dwindle"     # mosaic
+
+[[workspace]]
+index = 3
+layout.mode = "master"      # one big window + stack
+
+[[workspace]]
+index = 4
+layout.mode = "stacking"
+
+# ---------- Keybinds ----------
+[keybinds]
+# Apps
+"Mod+T" = "spawn foot"
+"Ctrl+Alt+T" = "spawn foot"
+"Mod+D" = "spawn rofi -show drun"
+"Mod+E" = "spawn dolphin"
+"Mod+Alt+B" = "spawn zen-beta"
+"Mod+Alt+D" = "spawn discord"
+"Mod+Alt+S" = "spawn steam"
+"Mod+Alt+T" = "spawn Telegram"
+"Mod+Alt+O" = "spawn openrgb"
+
+# Noctalia
+"Mod+V" = "spawn noctalia msg panel-toggle clipboard"
+"Mod+N" = "spawn noctalia msg panel-toggle control-center notifications"
+"Mod+Alt+L" = "spawn noctalia msg session lock"
+"Mod+Escape" = "spawn noctalia msg panel-toggle session"
+"Mod+Shift+S" = "spawn noctalia msg screenshot-region"
+
+# Media keys
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+
+# Session
+"Mod+Shift+E" = "session-quit"
+"Mod+Shift+R" = "shortcuts-inhibit-toggle"
+
+# Layout switching
+"Mod+S" = "workspace-set-layout toggle scrolling dwindle master"
+
+# Window state
+"Mod+Q" = "window-close"
+"Mod+F" = "window-toggle-maximize"
+"Mod+Shift+F" = "window-toggle-fullscreen"
+"Mod+M" = "window-toggle-maximize-to-edges"
+"Mod+Shift+Space" = "window-toggle-floating"
+"Mod+Shift+V" = "window-focus-switch-floating"
+"Mod+W" = "column-toggle-tabbed"
+"Mod+C" = "column-center"
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Comma" = "window-consume-left"
+"Mod+Period" = "window-consume-right"
+
+# Resize
+"Mod+Minus" = "window-modify-primary-extent -0.1"
+"Mod+Equal" = "window-modify-primary-extent +0.1"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+Equal" = "window-modify-secondary-extent +0.1"
+
+# Focus
+"Mod+Left" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+Up" = "window-focus-up"
+"Mod+Down" = "window-focus-down"
+"Mod+Shift+D" = "overview-toggle"
+
+# Move
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Right" = "column-move-right"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Down" = "window-move-down"
+
+# Mouse wheel
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Shift+WheelDown" = "window-focus-right"
+"Mod+Shift+WheelUp" = "window-focus-left"
+
+# Workspaces
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+
+# ---------- Appearance ----------
+[appearance.blur]
+radius = 3
+
+# ---------- Window rules ----------
+[[window_rule]]
+match.app_id = "^(foot|org.kde.dolphin)$"
+opacity = 0.92
+blur = true
+
+[[window_rule]]
+match.app_id = "^(zen.*|firefox|discord|org.telegram.desktop|steam|spotify)$"
+default_maximize = true
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Картинка в картинке)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 32, y = 32, anchor = "top_right" }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia.*"
+default_floating = true
+default_floating_size_px = { width = 1080, height = 920 }
+
+# ---------- Layer rules ----------
+[[layer_rule]]
+match.namespace = "^(noctalia-(bar-.+|notification|dock|panel|attached-panel|osd)|rofi)$"
+blur = true
+
+# Global animation settings
+[animation]
+enabled = true
+duration_ms = 250
+curve = "easeout"
+
+# Workspace switching
+[animation.workspaces]
+enabled = false
+
+# Disabled to avoid the fullscreen flash
+[animation.windows_resize]
+enabled = false
+
+[animation.windows_opacity]
+enabled = false

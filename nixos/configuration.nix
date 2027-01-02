@@ -82,11 +82,18 @@ in
   # --- Wayland Compositor & Display Manager ---
   programs.niri.enable = true;
   programs.dconf.enable = true;
+  programs.umbriel.enable = true;
 
-  services.displayManager.sddm = {
-    enable = true;
-    wayland.enable = true;
+  services.xserver.enable = true;
+
+services.displayManager.sddm = {
+  enable = true;
+  wayland.enable = false;
+  settings.Theme = {
+    CursorTheme = "Adwaita";
+    CursorSize = 24;
   };
+};
 
   # --- XDG Portals (Niri / Wayland) ---
   xdg.portal = {
@@ -270,6 +277,7 @@ in
 
     wget
     curl
+    wl-clipboard
   ]) ++ lib.optional (builtins.pathExists /home/mbkchel/SysPrint/nix/package.nix)
     (pkgs.callPackage /home/mbkchel/SysPrint/nix/package.nix {});
 
